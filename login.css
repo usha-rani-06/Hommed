@@ -1,0 +1,701 @@
+/* -------------------------------------------------------------
+   HOMMED Honey Premium Login & Registration Stylesheet
+   ------------------------------------------------------------- */
+
+/* Import existing fonts and variables if needed, though they inherit from the main page */
+@import url('style.css');
+
+/* Custom variables specifically tailored for the authentication portal */
+:root {
+  --portal-bg-gradient: radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 249, 216, 0.7) 100%),
+                        linear-gradient(135deg, #FFFDF3 0%, #FFF5C5 100%);
+  --card-bg: rgba(255, 255, 255, 0.55);
+  --card-border: rgba(158, 111, 6, 0.15);
+  --input-bg: rgba(255, 255, 255, 0.75);
+  --input-border: rgba(158, 111, 6, 0.2);
+  --input-focus-border: var(--gold);
+  --input-focus-shadow: rgba(158, 111, 6, 0.12);
+  --text-primary: var(--ink);
+  --text-secondary: var(--body);
+  --text-muted: #8E8E8E;
+  --transition-speed: 0.35s;
+  --easing: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Fullscreen Background & Layout */
+.portal-body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--portal-bg-gradient);
+  position: relative;
+  overflow-x: hidden;
+  font-family: "Poppins", "Montserrat", Arial, sans-serif;
+  color: var(--text-primary);
+}
+
+/* Organic Floating Honey Bubbles for Depth */
+.portal-bg-blur {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.blur-1 {
+  width: 500px;
+  height: 500px;
+  background: rgba(255, 203, 0, 0.35);
+  top: -150px;
+  left: -150px;
+}
+
+.blur-2 {
+  width: 600px;
+  height: 600px;
+  background: rgba(158, 111, 6, 0.15);
+  bottom: -200px;
+  right: -100px;
+}
+
+/* Decorative Honeycombs and Leaves */
+.portal-honeycomb {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.25;
+  width: min(35vw, 420px);
+  max-width: 420px;
+  object-fit: contain;
+  transition: transform 1s var(--easing);
+}
+
+.portal-honeycomb-left {
+  left: -80px;
+  top: 10%;
+  transform: rotate(15deg);
+}
+
+.portal-honeycomb-right {
+  right: -80px;
+  bottom: 5%;
+  transform: rotate(-25deg);
+}
+
+.portal-leaf {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.6;
+  width: 120px;
+  height: auto;
+}
+
+.portal-leaf-top {
+  right: 8%;
+  top: 6%;
+  transform: rotate(45deg) scaleX(-1);
+  animation: gentle-float 6s ease-in-out infinite alternate;
+}
+
+.portal-leaf-bottom {
+  left: 5%;
+  bottom: 8%;
+  transform: rotate(-15deg);
+  animation: gentle-float 8s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes gentle-float {
+  0% { transform: translateY(0) rotate(45deg) scaleX(-1); }
+  100% { transform: translateY(-12px) rotate(49deg) scaleX(-1); }
+}
+
+/* Global Container and Back Button */
+.portal-container {
+  width: 100%;
+  max-width: 500px;
+  padding: 24px;
+  box-sizing: border-box;
+  z-index: 10;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.back-to-home {
+  position: absolute;
+  top: -45px;
+  left: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-family: "Geist", "Poppins", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+  z-index: 12;
+}
+
+.back-to-home svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  transition: transform 0.25s var(--easing);
+}
+
+.back-to-home:hover {
+  color: var(--gold);
+}
+
+.back-to-home:hover svg {
+  transform: translateX(-4px);
+}
+
+/* Premium Card Construction */
+.portal-card {
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(95, 59, 7, 0.08), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  overflow: hidden;
+  position: relative;
+  padding: 42px 42px 48px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s var(--easing), box-shadow 0.4s var(--easing);
+}
+
+.portal-card:hover {
+  box-shadow: 0 28px 65px rgba(95, 59, 7, 0.12),
+              inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Brand Display */
+.portal-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.portal-brand img {
+  width: 110px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 4px 8px rgba(158, 111, 6, 0.1));
+}
+
+.portal-brand span {
+  font-family: "Instrument Sans", "Poppins", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+}
+
+/* Sliding Portal Tabs */
+.portal-tabs {
+  display: flex;
+  background: rgba(158, 111, 6, 0.06);
+  border: 1px solid rgba(158, 111, 6, 0.08);
+  border-radius: 14px;
+  padding: 4px;
+  margin-bottom: 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 12px 10px;
+  font-family: "Instrument Sans", "Poppins", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  z-index: 2;
+  border-radius: 10px;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.tab-btn.active {
+  color: var(--white);
+}
+
+/* The physical slider background behind the active button */
+.portal-tabs::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  height: calc(100% - 8px);
+  background: var(--gold);
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(158, 111, 6, 0.22);
+  z-index: 1;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Slide active classes using JS toggles */
+.portal-tabs.slide-right::after {
+  transform: translateX(100%);
+}
+
+/* Panels switching mechanism */
+.form-panels-wrapper {
+  display: flex;
+  width: 200%; /* Side by side layout for animated sliding */
+  transition: transform 0.45s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.form-panels-wrapper.slide-right {
+  transform: translateX(-50%);
+}
+
+.form-panel {
+  width: 50%;
+  padding: 0 2px;
+  box-sizing: border-box;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.form-panels-wrapper.slide-right .form-panel:first-child {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.form-panels-wrapper:not(.slide-right) .form-panel:last-child {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Elegant Form Fields */
+.form-group {
+  margin-bottom: 22px;
+  position: relative;
+  width: 100%;
+}
+
+.form-group.input-focused .input-label,
+.form-group.input-filled .input-label {
+  transform: translate(16px, -10px) scale(0.85);
+  color: var(--gold);
+  background: #fffbef; /* matches glass background tone */
+  padding: 0 6px;
+  font-weight: 600;
+}
+
+.input-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(18px, 16px) scale(1);
+  transform-origin: top left;
+  color: var(--text-muted);
+  font-size: 14px;
+  pointer-events: none;
+  transition: transform 0.25s var(--easing), color 0.25s var(--easing), background 0.2s ease, padding 0.2s ease;
+  z-index: 3;
+}
+
+.input-field {
+  width: 100%;
+  padding: 16px 18px;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 14.5px;
+  color: var(--text-primary);
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color var(--transition-speed) var(--easing), 
+              box-shadow var(--transition-speed) var(--easing),
+              background var(--transition-speed) var(--easing);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.01);
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+.input-field:focus {
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 4px var(--input-focus-shadow), 
+              inset 0 1px 2px rgba(0, 0, 0, 0.01);
+  background: var(--white);
+}
+
+/* Password Input Toggler */
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper .input-field {
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+  color: var(--gold);
+}
+
+.password-toggle svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Form Helper Row (Remember and Forgot) */
+.form-helpers {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: -6px;
+  margin-bottom: 26px;
+  width: 100%;
+}
+
+/* Custom Checkbox Design */
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  user-select: none;
+  padding-left: 28px;
+}
+
+.checkbox-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.custom-checkmark {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 18px;
+  width: 18px;
+  background-color: var(--white);
+  border: 1.5px solid var(--input-border);
+  border-radius: 5px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.checkbox-container:hover input ~ .custom-checkmark {
+  border-color: var(--gold);
+}
+
+.checkbox-container input:checked ~ .custom-checkmark {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.custom-checkmark::after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 5px;
+  top: 1.5px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--white);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.checkbox-container input:checked ~ .custom-checkmark::after {
+  display: block;
+}
+
+.forgot-password {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--gold);
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.forgot-password:hover {
+  opacity: 0.85;
+  text-decoration: underline;
+}
+
+/* CTA Action Button */
+.portal-btn {
+  width: 100%;
+  height: 56px;
+  background: var(--gold);
+  border: none;
+  border-radius: 12px;
+  color: var(--white);
+  font-family: "Geist", "Poppins", Arial, sans-serif;
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 10px 20px rgba(158, 111, 6, 0.15);
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.portal-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1.5px);
+  box-shadow: 0 14px 26px rgba(158, 111, 6, 0.22);
+}
+
+.portal-btn:active {
+  transform: translateY(0.5px);
+  box-shadow: 0 6px 14px rgba(158, 111, 6, 0.15);
+}
+
+/* Loader Animation for Form submission */
+.portal-btn .btn-loader {
+  display: none;
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: button-spin 0.65s linear infinite;
+}
+
+@keyframes button-spin {
+  to { transform: rotate(360deg); }
+}
+
+.portal-btn.btn-loading {
+  pointer-events: none;
+  background: #8b6205 !important;
+}
+
+.portal-btn.btn-loading .btn-text {
+  display: none;
+}
+
+.portal-btn.btn-loading .btn-loader {
+  display: block;
+}
+
+/* Social Separator */
+.social-divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 28px 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.social-divider::before,
+.social-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(158, 111, 6, 0.12);
+}
+
+.social-divider::before {
+  margin-right: 14px;
+}
+
+.social-divider::after {
+  margin-left: 14px;
+}
+
+/* Social Buttons Grid */
+.social-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--input-border);
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.social-btn:hover {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.social-btn:active {
+  transform: translateY(0.5px);
+}
+
+.social-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Success/Error Toast Alerts */
+.toast-container {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.88);
+  border-left: 4px solid var(--gold);
+  padding: 16px 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(52, 42, 7, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 280px;
+  transform: translateX(120%);
+  opacity: 0;
+  pointer-events: auto;
+  transition: transform 0.4s var(--easing), opacity 0.4s var(--easing);
+}
+
+.toast.toast-show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.toast-success {
+  border-left-color: #4CAF50;
+}
+
+.toast-success svg {
+  color: #4CAF50;
+}
+
+.toast-error {
+  border-left-color: #F44336;
+}
+
+.toast-error svg {
+  color: #F44336;
+}
+
+.toast svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+/* Responsive Scaling */
+@media (max-width: 580px) {
+  .portal-container {
+    padding: 16px;
+  }
+  
+  .portal-card {
+    padding: 32px 24px 36px;
+    border-radius: 22px;
+  }
+  
+  .portal-honeycomb {
+    opacity: 0.15;
+  }
+  
+  .portal-leaf {
+    opacity: 0.35;
+    width: 80px;
+  }
+
+  .back-to-home {
+    left: 16px;
+  }
+  
+  .form-helpers {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  
+  .forgot-password {
+    align-self: flex-start;
+    padding-left: 2px;
+  }
+}

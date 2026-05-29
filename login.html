@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Portal - HOMMED Honey</title>
+  
+  <!-- Fonts Matching HOMMED Branding -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom Login Styling -->
+  <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="ui-fixes.css">
+</head>
+
+<body class="portal-body">
+
+  <!-- Organic Blurs for Visual Richness -->
+  <div class="portal-bg-blur blur-1" aria-hidden="true"></div>
+  <div class="portal-bg-blur blur-2" aria-hidden="true"></div>
+
+  <!-- Decorative Honey assets -->
+  <img class="portal-honeycomb portal-honeycomb-left" src="Group 1.png" alt="" aria-hidden="true">
+  <img class="portal-honeycomb portal-honeycomb-right" src="Group 1.png" alt="" aria-hidden="true">
+  
+  <img class="portal-leaf portal-leaf-top" src="golden leaves.png" alt="" aria-hidden="true">
+  <img class="portal-leaf portal-leaf-bottom" src="golden leaves.png" alt="" aria-hidden="true">
+
+  <!-- Portal Container -->
+  <div class="portal-container">
+    
+    <!-- Back to Home Floating Navigation -->
+    <a href="index.html" class="back-to-home" aria-label="Return to landing page">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      <span>Back to Home</span>
+    </a>
+
+    <!-- Premium Card Portal -->
+    <main class="portal-card">
+      
+      <!-- Brand Display -->
+      <header class="portal-brand">
+        <img src="logo.png" alt="HOMMED">
+        <span>Clean Living</span>
+      </header>
+
+      <!-- Sliding Selector Tabs -->
+      <div class="portal-tabs" role="tablist" aria-label="Authentication Options">
+        <button class="tab-btn active" id="tab-login" role="tab" aria-selected="true" aria-controls="panel-login" tabindex="0">Log In</button>
+        <button class="tab-btn" id="tab-signup" role="tab" aria-selected="false" aria-controls="panel-signup" tabindex="-1">Sign Up</button>
+      </div>
+
+      <!-- Form Panels sliding viewport -->
+      <div style="width: 100%; overflow: hidden;">
+        <div class="form-panels-wrapper">
+          
+          <!-- SIGN IN PANEL -->
+          <section class="form-panel" id="panel-login" role="tabpanel" aria-labelledby="tab-login" aria-hidden="false">
+            <form id="login-form" novalidate>
+              
+              <div class="form-group">
+                <input class="input-field" type="email" id="login-email" placeholder=" " required autocomplete="email">
+                <label class="input-label" for="login-email">Email Address</label>
+              </div>
+
+              <div class="form-group">
+                <div class="password-wrapper">
+                  <input class="input-field" type="password" id="login-password" placeholder=" " required autocomplete="current-password">
+                  <label class="input-label" for="login-password">Password</label>
+                  <button type="button" class="password-toggle" aria-label="Show password">
+                    <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true" style="display: none;">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-helpers">
+                <label class="checkbox-container">
+                  <input type="checkbox" id="login-remember">
+                  <span class="custom-checkmark"></span>
+                  Remember me
+                </label>
+                <a href="#" class="forgot-password">Forgot Password?</a>
+              </div>
+
+              <button type="submit" class="portal-btn" id="login-btn">
+                <span class="btn-text">Sign In</span>
+                <span class="btn-loader" aria-hidden="true"></span>
+              </button>
+
+              <div class="social-divider">Or continue with</div>
+
+              <div class="social-grid">
+                <button type="button" class="social-btn" aria-label="Sign in with Google">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                  </svg>
+                  <span>Google</span>
+                </button>
+                <button type="button" class="social-btn" aria-label="Sign in with Facebook">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="#1877F2">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                  </svg>
+                  <span>Facebook</span>
+                </button>
+              </div>
+
+            </form>
+          </section>
+
+          <!-- SIGN UP PANEL -->
+          <section class="form-panel" id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" aria-hidden="true">
+            <form id="signup-form" novalidate>
+              
+              <div class="form-group">
+                <input class="input-field" type="text" id="signup-name" placeholder=" " required autocomplete="name">
+                <label class="input-label" for="signup-name">Full Name</label>
+              </div>
+
+              <div class="form-group">
+                <input class="input-field" type="email" id="signup-email" placeholder=" " required autocomplete="email">
+                <label class="input-label" for="signup-email">Email Address</label>
+              </div>
+
+              <div class="form-group">
+                <div class="password-wrapper">
+                  <input class="input-field" type="password" id="signup-password" placeholder=" " required autocomplete="new-password">
+                  <label class="input-label" for="signup-password">Password</label>
+                  <button type="button" class="password-toggle" aria-label="Show password">
+                    <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true" style="display: none;">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-helpers" style="margin-bottom: 26px;">
+                <label class="checkbox-container">
+                  <input type="checkbox" id="signup-terms" required>
+                  <span class="custom-checkmark"></span>
+                  I agree to the Terms & Privacy
+                </label>
+              </div>
+
+              <button type="submit" class="portal-btn" id="signup-btn">
+                <span class="btn-text">Create Account</span>
+                <span class="btn-loader" aria-hidden="true"></span>
+              </button>
+
+              <div class="social-divider">Or continue with</div>
+
+              <div class="social-grid">
+                <button type="button" class="social-btn" aria-label="Sign up with Google">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                  </svg>
+                  <span>Google</span>
+                </button>
+                <button type="button" class="social-btn" aria-label="Sign up with Facebook">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="#1877F2">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                  </svg>
+                  <span>Facebook</span>
+                </button>
+              </div>
+
+            </form>
+          </section>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Interactive JavaScript -->
+  <script src="api-client.js"></script>
+  <script src="login.js"></script>
+</body>
+
+</html>

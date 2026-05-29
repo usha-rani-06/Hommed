@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - HOMMED Honey</title>
+  
+  <!-- Fonts Matching HOMMED Branding -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cart.css">
+  <link rel="stylesheet" href="ui-fixes.css">
+  
+  <style>
+    /* Standalone Checkout Page Styles */
+    .checkout-page-body {
+      background: var(--cream);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 80px;
+    }
+    
+    .checkout-page-container {
+      max-width: 1680px;
+      margin: 110px auto 40px;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .checkout-page-title {
+      font-family: 'Instrument Sans', 'Poppins', Arial, sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      margin-bottom: 28px;
+    }
+
+    .checkout-page-grid {
+      display: grid;
+      grid-template-columns: 1.62fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Left form pane */
+    .checkout-page-form-pane {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(158, 111, 6, 0.12);
+      border-radius: 20px;
+      backdrop-filter: blur(16px);
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(52, 42, 7, 0.04);
+    }
+
+    /* Right review summary pane */
+    .checkout-page-summary-pane {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(158, 111, 6, 0.15);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 12px 36px rgba(52, 42, 7, 0.07);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .checkout-page-grid {
+        grid-template-columns: 1fr;
+      }
+      .checkout-page-container {
+        margin-top: 96px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .checkout-page-form-pane {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body class="checkout-page-body">
+
+  <!-- Background Blurs -->
+  <div class="shop-blur s-blur-1" aria-hidden="true" style="top: 5%; left: -10%; width: 50vw; height: 50vw;"></div>
+  <div class="shop-blur s-blur-2" aria-hidden="true" style="bottom: 10%; right: -10%; width: 45vw; height: 45vw;"></div>
+
+  <!-- Header Navigation -->
+  <header class="profile-site-header" aria-label="HOMMED shop Header">
+    <a class="brand" href="index.html" aria-label="HOMMED home">
+      <img src="logo.png" alt="HOMMED">
+    </a>
+
+    <nav class="header-actions" aria-label="Shop navigation">
+      <a href="index.html" class="shop-link" style="color: var(--ink); font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 500; text-decoration: none; transition: color 0.2s;">Home</a>
+      <a href="shop.html" class="shop-link" style="color: var(--ink); font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 500; text-decoration: none; transition: color 0.2s;">Shop</a>
+      
+      <!-- Cart Bag Badge Count -->
+      <a href="cart.html" class="round-icon" id="cart-bag-btn" aria-label="Shopping bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9;">
+          <path d="M7 8h10l-.72 11.28A1.85 1.85 0 0 1 14.43 21H9.57a1.85 1.85 0 0 1-1.85-1.72L7 8Z"></path>
+          <path d="M9.5 8V6.6a2.5 2.5 0 0 1 5 0V8"></path>
+        </svg>
+        <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+      </a>
+
+      <!-- Wishlist Bag Badge Count -->
+      <a href="wishlist.html" class="round-icon" id="wishlist-bag-btn" aria-label="Wishlist bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9;">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"></path>
+        </svg>
+        <span class="wishlist-badge" id="wishlist-badge" style="display: none;">0</span>
+      </a>
+
+      <!-- Profile Avatar -->
+      <div class="profile-container" id="profile-container">
+        <a href="login.html" class="round-icon" id="profile-btn" aria-label="User profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true" id="profile-svg" style="width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9;">
+            <path d="M20 21a8 8 0 0 0-16 0"></path>
+            <circle cx="12" cy="7.6" r="4.1"></circle>
+          </svg>
+          <span id="profile-initials" style="display: none; font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; color: var(--white); background: var(--gold); width: 100%; height: 100%; border-radius: 50%; align-items: center; justify-content: center; text-transform: uppercase;"></span>
+        </a>
+
+        <!-- Floating Dropdown card -->
+        <div class="profile-dropdown" id="profile-dropdown" aria-hidden="true">
+          <div class="dropdown-header">
+            <div class="user-avatar-circle" id="dropdown-avatar-initials"></div>
+            <div class="user-meta">
+              <span class="user-name" id="dropdown-user-name">User Name</span>
+              <span class="user-email" id="dropdown-user-email">user@example.com</span>
+            </div>
+          </div>
+          <div class="dropdown-divider"></div>
+          <nav class="dropdown-menu">
+            <a href="profile.html" class="dropdown-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21a8 8 0 0 0-16 0"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span>My Profile & Settings</span>
+            </a>
+            <a href="profile.html#orders" class="dropdown-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
+              <span>My Orders</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item dropdown-logout-btn" id="dropdown-logout-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              <span>Log Out</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 💳 Checkout Page Workspace -->
+  <main class="checkout-page-container">
+    <h1 class="checkout-page-title">Secure Checkout</h1>
+    
+    <div class="checkout-page-grid">
+      
+      <!-- Left side shipping & billing forms pane -->
+      <section class="checkout-page-form-pane">
+        <form id="checkout-form" novalidate>
+          
+          <h4 class="checkout-section-title" style="margin-top: 0;">1. Shipping Information</h4>
+          <div class="checkout-form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px;">
+            <div class="form-group" style="position: relative; grid-column: span 2;">
+              <input class="input-field" type="text" id="chk-name" placeholder=" " required style="height: 52px; padding: 14px 16px; border-radius: 10px; border: 1px solid rgba(158, 111, 6, 0.2); outline: none; width: 100%; box-sizing: border-box; font-family: 'Poppins', sans-serif;">
+              <label class="input-label" for="chk-name" style="position: absolute; left: 16px; top: 16px; color: #8E8E8E; transition: 0.25s; pointer-events: none; font-size: 13.5px;">Full Name</label>
+            </div>
+            <div class="form-group" style="position: relative; grid-column: span 1;">
+              <input class="input-field" type="email" id="chk-email" placeholder=" " required style="height: 52px; padding: 14px 16px; border-radius: 10px; border: 1px solid rgba(158, 111, 6, 0.2); outline: none; width: 100%; box-sizing: border-box; font-family: 'Poppins', sans-serif;">
+              <label class="input-label" for="chk-email" style="position: absolute; left: 16px; top: 16px; color: #8E8E8E; transition: 0.25s; pointer-events: none; font-size: 13.5px;">Email Address</label>
+            </div>
+            <div class="form-group" style="position: relative; grid-column: span 1;">
+              <input class="input-field" type="tel" id="chk-phone" placeholder=" " style="height: 52px; padding: 14px 16px; border-radius: 10px; border: 1px solid rgba(158, 111, 6, 0.2); outline: none; width: 100%; box-sizing: border-box; font-family: 'Poppins', sans-serif;">
+              <label class="input-label" for="chk-phone" style="position: absolute; left: 16px; top: 16px; color: #8E8E8E; transition: 0.25s; pointer-events: none; font-size: 13.5px;">Phone Number</label>
+            </div>
+            <div class="form-group" style="position: relative; grid-column: span 2;">
+              <input class="input-field" type="text" id="chk-address" placeholder=" " required style="height: 52px; padding: 14px 16px; border-radius: 10px; border: 1px solid rgba(158, 111, 6, 0.2); outline: none; width: 100%; box-sizing: border-box; font-family: 'Poppins', sans-serif;">
+              <label class="input-label" for="chk-address" style="position: absolute; left: 16px; top: 16px; color: #8E8E8E; transition: 0.25s; pointer-events: none; font-size: 13.5px;">Shipping Address</label>
+            </div>
+          </div>
+          
+          <h4 class="checkout-section-title">2. Payment Method</h4>
+          <div class="payment-selector" style="display: flex; gap: 12px; margin-bottom: 24px;">
+            <div class="payment-tab active" data-method="mock-pay" style="flex: 1; height: 56px; border: 1.5px solid var(--gold); border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; cursor: pointer; color: var(--gold); background: rgba(158, 111, 6, 0.04);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+                <rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+              <span>Google Pay / UPI</span>
+            </div>
+            <div class="payment-tab" data-method="mock-card" style="flex: 1; height: 56px; border: 1.5px solid rgba(158, 111, 6, 0.15); border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; cursor: pointer; color: #707070;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                <line x1="1" y1="10" x2="23" y2="10"></line>
+              </svg>
+              <span>Credit / Debit Card</span>
+            </div>
+          </div>
+          
+        </form>
+      </section>
+      
+      <!-- Right side checkout review pane -->
+      <aside class="checkout-page-summary-pane">
+        <h4 class="checkout-section-title" style="margin-top: 0; color: var(--ink);">Order Summary</h4>
+        
+        <div class="checkout-items-summary" id="checkout-items-summary" style="margin-bottom: 24px;">
+          <!-- dynamic items preview list populated by JS -->
+        </div>
+        
+        <!-- Promo Coupon box -->
+        <div class="coupon-container" style="border-top: 1px solid rgba(158, 111, 6, 0.08); padding-top: 18px; margin-bottom: 20px; display: flex; gap: 8px;">
+          <input type="text" class="coupon-input" id="coupon-input" placeholder="Promo Code (HONEY10)" style="flex: 1; height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(158, 111, 6, 0.2); outline: none;">
+          <button type="button" class="coupon-apply-btn" id="coupon-apply-btn" style="height: 44px; padding: 0 16px; background: var(--gold); color: var(--white); border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">Apply</button>
+        </div>
+        <span class="coupon-feedback" id="coupon-feedback" style="display: none; font-size: 11.5px; font-weight: 600; margin-top: -14px; margin-bottom: 16px;"></span>
+        
+        <!-- Totals details block -->
+        <div class="checkout-totals-block" style="border-top: 1px solid rgba(158, 111, 6, 0.08); padding-top: 18px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px;">
+          <div class="summary-row" style="display: flex; justify-content: space-between; font-size: 13.5px; color: #707070;">
+            <span>Items Subtotal</span>
+            <span id="chk-subtotal" style="font-weight: 600; color: var(--ink);">$0.00</span>
+          </div>
+          <div class="summary-row" id="chk-discount-row" style="display: none; justify-content: space-between; font-size: 13.5px; color: #4CAF50; font-weight: 600;">
+            <span>Promo Code Savings</span>
+            <span id="chk-discount">-$0.00</span>
+          </div>
+          <div class="summary-row" style="display: flex; justify-content: space-between; font-size: 13.5px; color: #707070;">
+            <span>Delivery Shipping</span>
+            <span id="chk-shipping" style="font-weight: 600; color: var(--ink);">$5.00</span>
+          </div>
+          <div class="summary-row" style="display: flex; justify-content: space-between; font-size: 13.5px; color: #707070;">
+            <span>Estimated Tax (GST 5%)</span>
+            <span id="chk-tax" style="font-weight: 600; color: var(--ink);">$0.00</span>
+          </div>
+          <div class="summary-divider" style="height: 1px; background: rgba(158, 111, 6, 0.08); margin: 6px 0;"></div>
+          <div class="summary-row summary-total" style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 800;">
+            <span style="color: var(--ink);">Amount Payable</span>
+            <span id="chk-total" style="color: var(--gold);">$0.00</span>
+          </div>
+        </div>
+        
+        <button type="button" class="place-order-btn" id="place-order-btn" style="width: 100%; height: 50px; background: var(--gold); color: var(--white); border: none; border-radius: 12px; font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 16px rgba(158, 111, 6, 0.15); transition: transform 0.2s, filter 0.2s;">
+          <span class="btn-text">Place Order</span>
+          <span class="btn-loader" aria-hidden="true" style="display: none; width: 18px; height: 18px; border: 2px solid rgba(255, 255, 255, 0.3); border-top-color: var(--white); border-radius: 50%; animation: button-spin 0.65s linear infinite;"></span>
+        </button>
+      </aside>
+      
+    </div>
+  </main>
+
+  <!-- 🎉 Fullscreen Order Success Splash Overlay -->
+  <div class="order-success-overlay" id="order-success-overlay" style="position: fixed; inset: 0; background: var(--white); z-index: 1050; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; backdrop-filter: blur(12px);">
+    <div class="success-icon-wrapper" style="width: 80px; height: 80px; border-radius: 50%; background: #E8F5E9; color: #4CAF50; display: grid; place-items: center; margin-bottom: 24px; box-shadow: 0 4px 12px rgba(76, 175, 80, 0.15);">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="width: 38px; height: 38px; fill: none; stroke-linecap: round; stroke-linejoin: round;">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <h2 class="success-title" style="font-family: 'Instrument Sans', sans-serif; font-size: 26px; font-weight: 700; color: var(--ink); margin-bottom: 12px;">Order Placed Successfully!</h2>
+    <p class="success-message" id="success-message" style="color: #707070; text-align: center; max-width: 340px; line-height: 1.5; margin-bottom: 32px; font-size: 14.5px;">Thank you for clean living. Your premium order #HM-39201 is packed and heading to your hive!</p>
+    <button class="success-cta-btn" id="success-cta-btn" style="padding: 12px 32px; background: var(--gold); color: var(--white); border: none; border-radius: 10px; font-size: 14.5px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(158, 111, 6, 0.15);">View My Orders</button>
+  </div>
+
+  <!-- E-Commerce Core & Interactive Engine -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="api-client.js"></script>
+  <script src="cart-engine.js"></script>
+</body>
+
+</html>
